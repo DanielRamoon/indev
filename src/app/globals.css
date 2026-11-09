@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b0a08;
+  --foreground: #f6f1e7;
+  --muted: #c4baad;
+  --gold: #e6c27a;
+  --header: 4.5rem;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-manrope), sans-serif;
+  --font-display: var(--font-outfit), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at 85% 8%, rgba(230, 194, 122, 0.08), transparent 28%),
+    var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background: rgba(230, 194, 122, 0.35);
+  color: #1a1208;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary {
+  list-style: none;
+}
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(230, 194, 122, 0.16), transparent 34%),
+    #070605;
+  cursor: pointer;
+}
+
+.intro-screen-out {
+  animation: intro-exit 0.7s ease forwards;
+  pointer-events: none;
+}
+
+.intro-stage {
+  position: relative;
+  display: grid;
+  width: min(100%, 34rem);
+  height: 26rem;
+  place-items: center;
+  perspective: 900px;
+}
+
+.intro-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 9999px;
+  border: 1px solid rgba(230, 194, 122, 0.45);
+  translate: -50% -50%;
+  animation: intro-spin 16s linear infinite;
+}
+
+.intro-ring-a {
+  width: 15rem;
+  height: 15rem;
+}
+
+.intro-ring-b {
+  width: 21rem;
+  height: 21rem;
+  border-style: dashed;
+  animation-duration: 24s;
+  animation-direction: reverse;
+}
+
+.intro-ring-c {
+  width: 10rem;
+  height: 10rem;
+  animation-duration: 9s;
+}
+
+.intro-logo {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  animation: intro-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-logo::after {
+  content: "";
+  position: absolute;
+  inset: -20% 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.8) 50%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  transform: translateX(-140%) skewX(-18deg);
+  animation: intro-sweep 1.05s ease 0.9s both;
+}
+
+.intro-caption {
+  position: absolute;
+  bottom: 4.5rem;
+  z-index: 2;
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  animation: intro-rise 1s ease 0.7s both;
+}
+
+.intro-bar {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  width: 9rem;
+  height: 2px;
+  overflow: hidden;
+  translate: -50% 0;
+  border-radius: 9999px;
+  background: rgba(230, 194, 122, 0.2);
+}
+
+.intro-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--gold);
+  animation: intro-load 3.2s linear forwards;
+}
+
+.intro-enter {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 50%;
+  translate: -50% 0;
+  border: 1px solid rgba(230, 194, 122, 0.45);
+  border-radius: 9999px;
+  background: transparent;
+  padding: 0.55rem 1.1rem;
+  color: var(--foreground);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@keyframes intro-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: rotateX(64deg) translateY(28px) scale(0.84);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes intro-sweep {
+  to {
+    transform: translateX(150%) skewX(-18deg);
+  }
+}
+
+@keyframes intro-load {
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes intro-exit {
+  to {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .intro-logo,
+  .intro-ring,
+  .intro-logo::after,
+  .intro-caption,
+  .intro-bar span {
+    animation: none;
+  }
+
+  .intro-logo,
+  .intro-caption {
+    opacity: 1;
+  }
+
+  .intro-bar span {
+    width: 100%;
+  }
+}
