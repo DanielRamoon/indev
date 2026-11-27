@@ -1,4 +1,5 @@
 import { LaptopGlobe } from "@/components/mockups";
+import { contact } from "@/lib/content";
 import { Container, Eyebrow, GhostLink, GoldLink, GoldSweep } from "@/components/ui";
 
 export function Hero() {
@@ -19,7 +20,7 @@ export function Hero() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <GoldLink href="#solucoes">Conheça nossas soluções</GoldLink>
-            <GhostLink href="#contato">Fale com um especialista</GhostLink>
+            <GhostLink href={contact.whatsapp}>Fale com um especialista</GhostLink>
           </div>
         </div>
         <LaptopGlobe />

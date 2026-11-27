@@ -14,8 +14,8 @@ export const footerNav = [
 ] as const;
 
 export const stats = [
-  { value: "+50", label: "Projetos entregues", icon: "rocket" },
-  { value: "+30", label: "Clientes atendidos", icon: "users" },
+  { value: "+80", label: "Projetos entregues", icon: "rocket" },
+  { value: "+45", label: "Clientes atendidos", icon: "users" },
   { value: "5 anos", label: "de experiência", icon: "award" },
   { value: "98%", label: "de satisfação", icon: "thumb" },
 ] as const;
@@ -72,22 +72,43 @@ export const technologies = [
 
 export const projects = [
   {
-    name: "Aurora Analytics",
-    segment: "Varejo",
-    text: "Painel de vendas em tempo real para uma rede com 40 lojas.",
-    kind: "dash",
+    name: "Show Ingressos",
+    segment: "Eventos",
+    text: "Ingressos online para shows, festivais, teatro e esportes, com Pix, cartão e entrada por QR Code.",
+    url: "https://www.showingressos.com.br/",
+    host: "showingressos.com.br",
   },
   {
-    name: "Norte Pay",
-    segment: "Finanças",
-    text: "Aplicativo de gestão financeira para equipes comerciais.",
-    kind: "phone",
+    name: "Clínica Guaicurus",
+    segment: "Saúde",
+    text: "Saúde integrada com exames laboratoriais, avaliação personalizada e harmonização facial.",
+    url: "https://www.clinicaguaicurus.com.br/",
+    host: "clinicaguaicurus.com.br",
   },
   {
-    name: "Horizonte",
-    segment: "Indústria",
-    text: "Portal institucional com área do cliente e pedidos online.",
-    kind: "site",
+    name: "Siens Sistemas",
+    segment: "Consórcios",
+    text: "Gestão de consórcios, assembleia online e autoatendimento para consorciados e parceiros.",
+    url: "https://siens.com.br/",
+    host: "siens.com.br",
+  },
+  {
+    name: "Negócio Direto Café",
+    segment: "Café",
+    text: "Plataforma que conecta produtores e compradores de café especial, do lote à proposta.",
+    url: "https://negociodiretocafe.com.br/",
+    host: "negociodiretocafe.com.br",
+    shots: {
+      desktop: "/images/portfolio/negocio-direto-desktop.jpg",
+      mobile: "/images/portfolio/negocio-direto-mobile.jpg",
+    },
+  },
+  {
+    name: "Vida Animal",
+    segment: "Pet shop",
+    text: "Banho, tosa, rações e cuidado para cães e gatos.",
+    url: "https://st-vida-animal.vercel.app/",
+    host: "st-vida-animal.vercel.app",
   },
 ] as const;
 
@@ -119,21 +140,21 @@ export const testimonials = [
     quote:
       "A inDev superou nossas expectativas. Entregaram um projeto robusto, com qualidade e dentro do prazo. Uma parceria que recomendo!",
     name: "Carlos Mendes",
-    role: "CEO · Empresa Exemplo",
+    role: "CEO",
     initials: "CM",
   },
   {
     quote:
       "O sistema organizou nossa operação em poucas semanas. O time entende de negócio, não só de código, e isso fez toda a diferença.",
     name: "Helena Duarte",
-    role: "Diretora de operações · Norte Atacado",
+    role: "Diretora de operações",
     initials: "HD",
   },
   {
     quote:
       "Saímos de planilhas soltas para uma plataforma que o comercial usa todo dia. Suporte presente e evolução constante.",
     name: "Rafael Pires",
-    role: "Fundador · Horizonte Industrial",
+    role: "Fundador",
     initials: "RP",
   },
 ] as const;
@@ -167,9 +188,9 @@ export const faqs = [
 ] as const;
 
 export const contact = {
-  phone: "(11) 98765-4321",
-  phoneHref: "tel:+5511987654321",
+  phone: "(74) 9998-9569",
+  phoneHref: "tel:+557499989569",
   email: "contato@indev.com.br",
   emailHref: "mailto:contato@indev.com.br",
-  whatsapp: "https://wa.me/5511987654321",
+  whatsapp: "https://wa.me/557499989569",
 };

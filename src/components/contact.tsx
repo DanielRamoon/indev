@@ -3,12 +3,6 @@ import { contact } from "@/lib/content";
 import { Icon } from "@/components/icons";
 import { Container, Eyebrow, GoldSweep } from "@/components/ui";
 
-const socials = [
-  { name: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com" },
-  { name: "instagram", label: "Instagram", href: "https://www.instagram.com" },
-  { name: "github", label: "GitHub", href: "https://github.com" },
-];
-
 export function Contact() {
   return (
     <section id="contato" className="relative scroll-mt-24 overflow-hidden py-16 sm:py-24">
@@ -32,29 +26,15 @@ export function Contact() {
               <Icon name="mail" className="size-4 text-gold" />
               {contact.email}
             </a>
-            <div className="mt-1 flex gap-2">
-              {socials.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={item.label}
-                  className="inline-flex size-9 items-center justify-center rounded-full border border-gold/30 text-foreground transition hover:border-gold hover:text-gold"
-                >
-                  <Icon name={item.name} className="size-4" />
-                </a>
-              ))}
-              <a
-                href={contact.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="WhatsApp"
-                className="inline-flex size-9 items-center justify-center rounded-full border border-gold/30 text-foreground transition hover:border-gold hover:text-gold"
-              >
-                <Icon name="phone" className="size-4" />
-              </a>
-            </div>
+            <a
+              href={contact.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+              className="mt-1 inline-flex size-9 items-center justify-center rounded-full border border-gold/30 text-foreground transition hover:border-gold hover:text-gold"
+            >
+              <Icon name="phone" className="size-4" />
+            </a>
           </address>
         </div>
         <ContactForm />
