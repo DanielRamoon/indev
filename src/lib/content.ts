@@ -190,7 +190,7 @@ export const faqs = [
 export const contact = {
   phone: "(74) 9998-9569",
   phoneHref: "tel:+557499989569",
-  email: "contato@indev.com.br",
-  emailHref: "mailto:contato@indev.com.br",
+  email: "contato@indev.dev.br",
+  emailHref: "mailto:contato@indev.dev.br",
   whatsapp: "https://wa.me/557499989569",
 };

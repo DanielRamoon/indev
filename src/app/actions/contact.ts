@@ -1,8 +1,5 @@
 "use server";
 
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
-
 export type ContactState = {
   status: "idle" | "success" | "error";
   message: string;
@@ -10,13 +7,16 @@ export type ContactState = {
 };
 
 const empty: ContactState = { status: "idle", message: "" };
+const CONTACT_INBOX = "contato@indev.dev.br";
 
 export async function sendContact(
   _previous: ContactState = empty,
   formData: FormData,
 ): Promise<ContactState> {
   const website = String(formData.get("website") ?? "").trim();
-  if (website) return { status: "success", message: "Mensagem enviada. Vamos retornar em breve." };
+  if (website) {
+    return { status: "success", message: "Mensagem enviada. Vamos retornar em breve." };
+  }
 
   const nome = String(formData.get("nome") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
@@ -41,27 +41,32 @@ export async function sendContact(
   }
 
   try {
-    const file = path.join(process.cwd(), "data", "leads.json");
-    await mkdir(path.dirname(file), { recursive: true });
-
-    let current: unknown[] = [];
-    try {
-      current = JSON.parse(await readFile(file, "utf8"));
-      if (!Array.isArray(current)) current = [];
-    } catch {
-      current = [];
-    }
-
-    current.push({
-      nome,
-      email,
-      telefone,
-      assunto,
-      mensagem,
-      recebidoEm: new Date().toISOString(),
+    const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INBOX}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: nome,
+        email,
+        telefone: telefone || "Não informado",
+        assunto: assunto || "Contato pelo site",
+        message: mensagem,
+        _replyto: email,
+        _subject: `Contato inDev · ${assunto || "Site"}`,
+        _template: "table",
+        _captcha: "false",
+      }),
+      cache: "no-store",
     });
 
-    await writeFile(file, JSON.stringify(current, null, 2));
+    if (!response.ok) {
+      return {
+        status: "error",
+        message: "Não foi possível enviar agora. Tente de novo em instantes.",
+      };
+    }
   } catch {
     return {
       status: "error",
